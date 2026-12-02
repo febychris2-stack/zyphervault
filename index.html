@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZYPHER — Design and Build With Ease</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Orbitron', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+      background-color: #070402;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    /* Warm Amber-to-Orange Gradient Text */
+    .text-gradient-warm {
+      background: linear-gradient(90deg, #ffd166 0%, #ff8c1a 48%, #ff4d00 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .text-gradient-warm-light {
+      background: linear-gradient(90deg, #e85300 0%, #ff7b00 50%, #ffb703 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Hero Atmospheric Glow (Obsidian Black + Fiery Amber-Orange Aura) */
+    .hero-atmosphere {
+      background:
+        radial-gradient(ellipse 65% 42% at 50% 14%, rgba(255, 166, 0, 0.26) 0%, rgba(235, 82, 0, 0.14) 44%, rgba(7, 4, 2, 0) 76%),
+        radial-gradient(ellipse 90% 55% at 50% 82%, rgba(230, 88, 0, 0.42) 0%, rgba(110, 34, 0, 0.22) 52%, rgba(7, 4, 2, 0.98) 88%),
+        #070402;
+    }
+
+    /* Smooth Obsidian-to-White Transition Header */
+    .light-section-transition {
+      background: linear-gradient(
+        180deg,
+        #070402 0%,
+        #2b1204 7%,
+        #9e4108 14%,
+        #f7b87c 21%,
+        #fff7ed 28%,
+        #ffffff 36%
+      );
+    }
+
+    /* Comparison Cards in White Section */
+    .light-feature-card {
+      background: #ffffff;
+      border: 1px solid rgba(235, 108, 12, 0.16);
+      box-shadow: 0 10px 30px -10px rgba(64, 24, 4, 0.08);
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    .light-feature-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(245, 118, 12, 0.42);
+      box-shadow: 0 16px 36px -10px rgba(235, 98, 0, 0.16);
+    }
+
+    /* Animated Liquid-Glass Title Styling */
+    .glass-title {
+      position: relative;
+      display: inline-block;
+      padding: 0.25rem 1.25rem;
+      border-radius: 1.25rem;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 180, 64, 0.12) 0%,
+        rgba(255, 255, 255, 0.03) 50%,
+        rgba(255, 102, 0, 0.12) 100%
+      );
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 175, 66, 0.24);
+      box-shadow:
+        0 12px 36px rgba(7, 4, 2, 0.55),
+        inset 0 1px 0 rgba(255, 212, 128, 0.32);
+      overflow: hidden;
+      animation: glassFloat 5s ease-in-out infinite;
+    }
+
+    .glass-title-text {
+      background: linear-gradient(
+        110deg,
+        #ff9e2c 22%,
+        #ffe082 48%,
+        #ff6a00 56%,
+        #ffb347 78%
+      );
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: glassTextShimmer 4.2s linear infinite;
+    }
+
+    .glass-title::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 45%;
+      height: 200%;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 210, 112, 0.28) 50%,
+        transparent 100%
+      );
+      transform: rotate(24deg);
+      animation: glassSweep 4.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes glassSweep {
+      0%, 15% {
+        left: -60%;
+      }
+      65%, 100% {
+        left: 135%;
+      }
+    }
+
+    @keyframes glassTextShimmer {
+      0% {
+        background-position: 200% center;
+      }
+      100% {
+        background-position: -200% center;
+      }
+    }
+
+    @keyframes glassFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-4px);
+      }
+    }
+
+    /* Scroll Fade Reveal */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-up.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#ff6a00]/30 selection:text-white">
+
+  <!-- =========================================================================
+       SECTION 1: HERO WITH ANIMATED ISOMETRIC 3D GRID
+       ========================================================================= -->
+  <section id="hero" class="hero-atmosphere relative min-h-[82vh] pt-6 sm:pt-10 pb-10 flex flex-col items-center justify-between overflow-hidden">
+    <!-- Small Top-Left Square Logo Icon (Click to load your exact .jpeg file locally) -->
+    <div class="absolute top-4 left-4 sm:top-6 sm:left-8 z-20 group">
+      <div class="absolute -inset-1.5 rounded-2xl bg-gradient-to-tr from-[#ff5e00]/45 via-[#ffb300]/35 to-[#ff5e00]/45 blur-sm opacity-75 group-hover:opacity-100 transition-opacity"></div>
+      <label for="zypherLogoInput" title="Click to select your exact Zypher logo image file" class="cursor-pointer relative w-10 h-10 sm:w-12 sm:h-12 rounded-xl overflow-hidden border border-amber-400/40 bg-[#0b0603] shadow-[0_6px_18px_rgba(255,102,0,0.45)] flex items-center justify-center">
+        <img
+          id="zypherLogoImg"
+          src="WhatsApp Image 2026-12-02 at 10.39.03 PM.jpeg"
+          onerror="this.onerror=null; this.src='https://placehold.co/96x96/0b0603/ff9e00?text=Z';"
+          alt="Zypher Logo"
+          class="w-full h-full object-cover"
+        />
+      </label>
+      <input id="zypherLogoInput" type="file" accept="image/*" class="hidden" onchange="loadCustomLogo(event)" />
+    </div>
+
+    <!-- Hero Copy -->
+    <div class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 text-center mt-0 flex flex-col items-center">
+      <div class="relative z-10 glass-title mb-4 mt-0">
+        <h1 class="glass-title-text font-display text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-[0.14em] uppercase leading-[1.15]">
+          ZYPHER VAULT
+        </h1>
+      </div>
+
+      <p class="relative z-10 text-xs sm:text-sm text-orange-100/80 max-w-xl mx-auto leading-relaxed mb-4">
+        Every verified free AI tool, student developer pack, and open-source resource shared on my reels—organized in one fast, zero-paywall vault.
+      </p>
+    </div>
+
+    <!-- Real-Time Isometric 3D Illuminated Node Grid Canvas -->
+    <div class="relative z-10 w-full max-w-6xl mx-auto px-2 sm:px-6 mt-6">
+      <canvas id="isoGridCanvas" class="w-full h-[280px] sm:h-[360px] block"></canvas>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 2: CLEAN CURATED DROPS VAULT (Search + Filter + Direct Links)
+       ========================================================================= -->
+  <section id="drops" class="light-section-transition text-slate-900 pt-40 sm:pt-52 pb-20 sm:pb-28 px-4 sm:px-6">
+    <div class="reveal-up max-w-5xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-orange-100/90 border border-orange-200 text-[11px] font-medium text-[#d95300] mb-4">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#ff6600]"></span>
+          <span>Verified Vault</span>
+        </div>
+
+        <h2 class="text-3xl sm:text-5xl font-semibold tracking-tight text-slate-900 leading-[1.12] mb-3">
+          Latest drops.<br />
+          <span class="text-gradient-warm-light">Zero paywalls.</span>
+        </h2>
+
+        <p class="text-xs sm:text-sm text-slate-500">
+          Search or filter by category to jump straight to the official tool.
+        </p>
+      </div>
+
+      <!-- Search & Category Filter Bar -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mb-8">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+          </svg>
+          <input
+            id="vaultSearch"
+            type="text"
+            oninput="renderVault()"
+            placeholder="Search tools (e.g. GitHub, Groq, Cursor, Vercel)..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#ff6a00] shadow-sm"
+          />
+        </div>
+
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0" id="categoryPills">
+          <button type="button" onclick="setCategory('All', this)" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#ff6600] text-white transition-all">All</button>
+          <button type="button" onclick="setCategory('AI Models', this)" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:border-orange-300 transition-all">AI Models</button>
+          <button type="button" onclick="setCategory('Student Packs', this)" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:border-orange-300 transition-all">Student Packs</button>
+          <button type="button" onclick="setCategory('Dev Tools', this)" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:border-orange-300 transition-all">Dev Tools</button>
+        </div>
+      </div>
+
+      <!-- Clean Cards Grid -->
+      <div id="vaultGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 3: CONNECT & COMMUNITY STRIP + WAVE RIBBONS
+       ========================================================================= -->
+  <section id="connect" class="bg-white text-slate-900 pt-6 pb-16 px-4 sm:px-6 border-t border-slate-100">
+    <div class="reveal-up max-w-5xl mx-auto text-center">
+      <h3 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mb-3">
+        Want a specific tool added?
+      </h3>
+      <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto mb-6">
+        DM or comment on my latest reel and I’ll verify and drop the link here.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-10">
+        <a
+          href="https://instagram.com/0xzypher"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-black bg-gradient-to-r from-[#ff9e00] to-[#ff5e00] hover:from-[#ffb300] hover:to-[#ff6d00] shadow-[0_6px_20px_rgba(255,102,0,0.35)] transition-all"
+        >
+          <span>Follow @0xzypher on Instagram</span>
+          <span>&rarr;</span>
+        </a>
+      </div>
+
+      <!-- Flowing Iridescent Wave Ribbon Canvas -->
+      <div class="w-full h-24 sm:h-32 overflow-hidden">
+        <canvas id="waveRibbonCanvas" class="w-full h-full block"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- Minimalist Footer -->
+  <footer class="bg-[#070402] text-stone-400 py-8 px-4 sm:px-6 border-t border-amber-500/[0.12]">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div class="flex items-center gap-2.5 text-white font-medium">
+        <span class="w-6 h-6 rounded-md overflow-hidden border border-amber-400/40 bg-[#0b0603] flex items-center justify-center shrink-0">
+          <img
+            id="zypherFooterLogoImg"
+            src="WhatsApp Image 2026-12-02 at 10.39.03 PM.jpeg"
+            onerror="this.onerror=null; this.src='https://placehold.co/48x48/0b0603/ff9e00?text=Z';"
+            alt="Zypher"
+            class="w-full h-full object-cover"
+          />
+        </span>
+        <span>ZypherVault &bull; Curated by @0xzypher</span>
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="#hero" class="hover:text-white transition-colors">Top</a>
+        <a href="#drops" class="hover:text-white transition-colors">Vault</a>
+        <a href="https://instagram.com/0xzypher" target="_blank" rel="noopener noreferrer" class="text-[#ff9e2c] hover:text-white transition-colors">Instagram &rarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Allow loading the user's exact local logo image file cleanly
+    function loadCustomLogo(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const objUrl = URL.createObjectURL(file);
+      const heroImg = document.getElementById('zypherLogoImg');
+      const footerImg = document.getElementById('zypherFooterLogoImg');
+      if (heroImg) heroImg.src = objUrl;
+      if (footerImg) footerImg.src = objUrl;
+    }
+
+    // Curated Drops Data (Easy to edit anytime)
+    const VAULT_DROPS = [
+      {
+        title: 'GitHub Student Developer Pack',
+        category: 'Student Packs',
+        tag: '100% Free w/ Student ID',
+        desc: 'Free Copilot Pro, cloud hosting credits, domains, and JetBrains IDEs.',
+        url: 'https://education.github.com/pack'
+      },
+      {
+        title: 'Groq Cloud Free API',
+        category: 'AI Models',
+        tag: 'Ultra-Fast LLM API',
+        desc: 'Run Llama 3 & Mixtral models at lightning speed with a generous free API tier.',
+        url: 'https://console.groq.com'
+      },
+      {
+        title: 'Google AI Studio',
+        category: 'AI Models',
+        tag: 'Free Gemini API',
+        desc: 'Prototype with Gemini multimodal models and grab free API keys in seconds.',
+        url: 'https://aistudio.google.com'
+      },
+      {
+        title: 'Vercel Hobby Hosting',
+        category: 'Dev Tools',
+        tag: 'Zero-Config Deploy',
+        desc: 'Deploy Next.js, React, and static web apps globally with automatic SSL.',
+        url: 'https://vercel.com'
+      },
+      {
+        title: 'Supabase Free Tier',
+        category: 'Dev Tools',
+        tag: 'Postgres + Auth',
+        desc: 'Hosted PostgreSQL database, authentication, and storage for side projects.',
+        url: 'https://supabase.com'
+      },
+      {
+        title: 'Hugging Face Spaces',
+        category: 'AI Models',
+        tag: 'Open-Source AI',
+        desc: 'Host and test thousands of open-source AI demos and models for free.',
+        url: 'https://huggingface.co/spaces'
+      }
+    ];
+
+    let activeCategory = 'All';
+
+    function setCategory(cat, btnEl) {
+      activeCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach((btn) => {
+        btn.className = 'cat-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:border-orange-300 transition-all';
+      });
+      btnEl.className = 'cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#ff6600] text-white transition-all';
+      renderVault();
+    }
+
+    function renderVault() {
+      const grid = document.getElementById('vaultGrid');
+      const query = (document.getElementById('vaultSearch')?.value || '').toLowerCase().trim();
+      if (!grid) return;
+
+      const filtered = VAULT_DROPS.filter((item) => {
+        const matchesCat = activeCategory === 'All' || item.category === activeCategory;
+        const matchesQuery =
+          !query ||
+          item.title.toLowerCase().includes(query) ||
+          item.desc.toLowerCase().includes(query) ||
+          item.category.toLowerCase().includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-xs sm:text-sm text-slate-500 bg-white rounded-2xl border border-slate-200">No tools matched "${query}". Try another keyword.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map(
+          (item) => `
+          <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="light-feature-card rounded-2xl p-5 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-orange-100/90 text-[#d95300]">${item.category}</span>
+                <span class="text-[11px] font-medium text-slate-400">${item.tag}</span>
+              </div>
+              <h3 class="text-base font-semibold text-slate-900 group-hover:text-[#e85300] transition-colors mb-2">${item.title}</h3>
+              <p class="text-xs text-slate-600 leading-relaxed mb-4">${item.desc}</p>
+            </div>
+            <div class="flex items-center justify-between text-xs font-semibold text-[#e85300] pt-3 border-t border-slate-100">
+              <span>Open Resource</span>
+              <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+            </div>
+          </a>
+        `
+        )
+        .join('');
+    }
+
+    // 1. Hero Isometric 3D Illuminated Node Grid
+    function initIsometricGrid() {
+      const canvas = document.getElementById('isoGridCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0;
+
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = rect.width;
+        h = rect.height;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+
+      let t = 0;
+      function draw() {
+        t += 0.018;
+        ctx.clearRect(0, 0, w, h);
+
+        // Symmetrical grid dimensions centered cleanly in the canvas
+        const cols = 13;
+        const rows = 13;
+        const halfC = (cols - 1) / 2;
+        const halfR = (rows - 1) / 2;
+
+        const tileW = Math.min(Math.max(44, w / 14), 68);
+        const tileH = tileW * 0.52;
+        const stepX = tileW * 0.56;
+        const stepY = tileH * 0.56;
+
+        // Exact center of the isometric diamond
+        const originX = w * 0.5;
+        const originY = h * 0.48;
+
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const gx = c - halfC;
+            const gy = r - halfR;
+            const sx = originX + (gx - gy) * stepX;
+            const sy = originY + (gx + gy) * stepY;
+
+            const distFromCenter = Math.hypot(gx, gy);
+            const maxRadius = 6.2;
+            if (distFromCenter > maxRadius) continue;
+
+            const fade = Math.pow(1 - distFromCenter / maxRadius, 1.15);
+            const wave = Math.sin(distFromCenter * 0.85 - t * 1.65);
+            const pulse = Math.max(0, wave);
+            const blockH = (10 + pulse * 14) * fade;
+
+            // Top diamond face
+            ctx.beginPath();
+            ctx.moveTo(sx, sy - blockH);
+            ctx.lineTo(sx + tileW * 0.44, sy + tileH * 0.44 - blockH);
+            ctx.lineTo(sx, sy + tileH * 0.88 - blockH);
+            ctx.lineTo(sx - tileW * 0.44, sy + tileH * 0.44 - blockH);
+            ctx.closePath();
+
+            const alpha = (0.14 + pulse * 0.36) * fade;
+            ctx.fillStyle = `rgba(255, 118, 12, ${alpha})`;
+            ctx.fill();
+            ctx.strokeStyle = `rgba(255, 184, 68, ${(0.24 + pulse * 0.5) * fade})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+
+            // Left 3D extrusion wall
+            ctx.beginPath();
+            ctx.moveTo(sx - tileW * 0.44, sy + tileH * 0.44 - blockH);
+            ctx.lineTo(sx, sy + tileH * 0.88 - blockH);
+            ctx.lineTo(sx, sy + tileH * 0.88);
+            ctx.lineTo(sx - tileW * 0.44, sy + tileH * 0.44);
+            ctx.closePath();
+            ctx.fillStyle = `rgba(92, 34, 4, ${0.52 * fade})`;
+            ctx.fill();
+
+            // Right 3D extrusion wall
+            ctx.beginPath();
+            ctx.moveTo(sx + tileW * 0.44, sy + tileH * 0.44 - blockH);
+            ctx.lineTo(sx, sy + tileH * 0.88 - blockH);
+            ctx.lineTo(sx, sy + tileH * 0.88);
+            ctx.lineTo(sx + tileW * 0.44, sy + tileH * 0.44);
+            ctx.closePath();
+            ctx.fillStyle = `rgba(148, 56, 6, ${0.46 * fade})`;
+            ctx.fill();
+
+            // Glowing node dot on active tiles
+            if (pulse > 0.62 && fade > 0.35) {
+              ctx.beginPath();
+              ctx.arc(sx, sy + tileH * 0.44 - blockH, 2.2, 0, Math.PI * 2);
+              ctx.fillStyle = `rgba(255, 224, 118, ${pulse * fade})`;
+              ctx.fill();
+            }
+          }
+        }
+
+        requestAnimationFrame(draw);
+      }
+
+      draw();
+    }
+
+    // 2. Flowing Iridescent Wave Ribbon Canvas
+    function initWaveRibbons() {
+      const canvas = document.getElementById('waveRibbonCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0;
+
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = rect.width;
+        h = rect.height;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+
+      let phase = 0;
+      function drawWaves() {
+        phase += 0.022;
+        ctx.clearRect(0, 0, w, h);
+
+        const strandCount = 22;
+        for (let s = 0; s < strandCount; s++) {
+          const norm = s / strandCount;
+          ctx.beginPath();
+          for (let x = 0; x <= w; x += 8) {
+            const nx = x / w;
+            const y =
+              h * 0.52 +
+              Math.sin(nx * 5.2 + phase + norm * 1.4) * (24 + norm * 12) +
+              Math.cos(nx * 3.1 - phase * 0.7 + norm * 2.1) * 14;
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+
+          const grad = ctx.createLinearGradient(0, 0, w, 0);
+          grad.addColorStop(0, `rgba(255, 85, 0, ${0.1 + norm * 0.24})`);
+          grad.addColorStop(0.5, `rgba(255, 145, 0, ${0.14 + norm * 0.28})`);
+          grad.addColorStop(1, `rgba(255, 204, 51, ${0.1 + norm * 0.25})`);
+
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1.25;
+          ctx.stroke();
+        }
+
+        requestAnimationFrame(drawWaves);
+      }
+
+      drawWaves();
+    }
+
+    window.addEventListener('load', () => {
+      renderVault();
+      initIsometricGrid();
+      initWaveRibbons();
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      document.querySelectorAll('.reveal-up').forEach((el) => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
